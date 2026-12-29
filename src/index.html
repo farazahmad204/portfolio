@@ -17,7 +17,8 @@
 
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261229">
 
   <script type="application/ld+json">
   {
@@ -54,6 +55,7 @@
         <li><a class="btn btn-small" href="/assets/docs/Faraz_Ahmad_CV.pdf" download>Download CV</a></li>
       </ul>
     </nav>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main">
@@ -84,9 +86,9 @@
       </div>
       <div class="container">
         <dl class="stats">
-          <div><dt>Years in embedded</dt><dd>10+</dd></div>
-          <div><dt>RISC-V SoCs ported to</dt><dd>4</dd></div>
-          <div><dt>Years at u-blox</dt><dd>8</dd></div>
+          <div><dt>Years in embedded</dt><dd data-count="10" data-suffix="+">10+</dd></div>
+          <div><dt>RISC-V SoCs ported to</dt><dd data-count="4">4</dd></div>
+          <div><dt>Years at u-blox</dt><dd data-count="8">8</dd></div>
           <div><dt>Carrier certifications</dt><dd>AT&amp;T · Verizon · Nokia</dd></div>
         </dl>
       </div>
@@ -325,6 +327,6 @@
     </div>
   </footer>
 
-  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/main.js?v=20261229" defer></script>
 </body>
 </html>

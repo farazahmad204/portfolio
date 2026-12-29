@@ -235,3 +235,100 @@ ul { margin: 0; padding: 0; }
   .site-header, .hero::before, .hero-actions, .contact-actions, .site-footer { display: none; }
   body { background: #fff; color: #000; }
 }
+
+/* ---------- Motion ----------
+   Hidden "before" states apply only when JS is running (html.js), so the page reads fine without it.
+   Everything here is switched off under prefers-reduced-motion (see the bottom of this block). */
+
+/* Scroll progress bar under the header */
+.scroll-progress {
+  position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%;
+  background: linear-gradient(90deg, var(--accent), #22b8cf, var(--accent-2));
+  transform-origin: 0 50%; transform: scaleX(var(--scroll, 0));
+}
+
+/* Hero entrance: each line rises in turn */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+.hero-inner > * { animation: rise .7s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-inner > :nth-child(2) { animation-delay: .08s; }
+.hero-inner > :nth-child(3) { animation-delay: .16s; }
+.hero-inner > :nth-child(4) { animation-delay: .24s; }
+.hero-inner > :nth-child(5) { animation-delay: .32s; }
+.hero-inner > :nth-child(6) { animation-delay: .4s; }
+.hero-photo { animation: pop .8s .15s cubic-bezier(.2, .7, .2, 1) both; }
+.stats { animation: rise .8s .45s cubic-bezier(.2, .7, .2, 1) both; }
+
+/* Grid background drifts slowly */
+@keyframes drift { to { background-position: 44px 44px, 44px 44px; } }
+.hero::before { animation: drift 14s linear infinite; }
+
+/* "Open to new roles" dot pulses */
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(56, 217, 169, .55); } 80%, 100% { box-shadow: 0 0 0 9px rgba(56, 217, 169, 0); } }
+.status-dot { animation: ping 2s ease-out infinite; }
+
+/* Rotating glow ring around the photo */
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero-photo { position: relative; isolation: isolate; }
+.hero-photo::before {
+  content: ""; position: absolute; inset: -7px; border-radius: 50%; z-index: -1;
+  background: conic-gradient(from 0deg, var(--accent), transparent 30%, #22b8cf 50%, transparent 75%, var(--accent));
+  animation: spin 9s linear infinite; opacity: .75; filter: blur(1px);
+}
+
+/* Role line types out like a terminal */
+.type-caret { display: inline-block; width: .55em; height: 1.1em; margin-left: 2px; vertical-align: -0.15em; background: var(--accent); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Stat numbers count up; tiles light up on hover */
+.stats div { transition: background .25s ease; }
+.stats div:hover { background: var(--surface-2); }
+.stats dd { font-variant-numeric: tabular-nums; }
+
+/* Reveal on scroll */
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--d, 0) * 90ms); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* Timeline: the line fills as you scroll; dots light up when their job is in view */
+.timeline { position: relative; }
+.timeline::after {
+  content: ""; position: absolute; left: -2px; top: 0; width: 2px; height: 100%;
+  background: linear-gradient(var(--accent), #22b8cf);
+  transform-origin: 0 0; transform: scaleY(var(--progress, 1));
+}
+.js .timeline::after { transform: scaleY(var(--progress, 0)); }
+.job::before { z-index: 1; transition: background .4s ease, box-shadow .4s ease, transform .4s ease; }
+.job.in::before { background: var(--accent); box-shadow: 0 0 0 5px rgba(56, 217, 169, .18); transform: scale(1.1); }
+
+/* Cards: a soft spotlight follows the pointer */
+.card { position: relative; overflow: hidden; }
+.card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(56, 217, 169, .1), transparent 45%);
+}
+.card:hover::after { opacity: 1; }
+.card:hover { box-shadow: 0 14px 40px rgba(0, 0, 0, .28); }
+.card .tech li, .chips li { transition: border-color .2s ease, color .2s ease, transform .2s ease; }
+.card:hover .tech li { border-color: rgba(56, 217, 169, .35); }
+.chips li:hover { border-color: var(--accent); transform: translateY(-1px); }
+.skill-group, .credentials li { transition: border-color .25s ease, transform .25s ease; }
+.skill-group:hover, .credentials li:hover { border-color: rgba(56, 217, 169, .45); }
+
+/* Buttons: a light sweep on hover */
+.btn { position: relative; overflow: hidden; }
+.btn::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-120%);
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .35), transparent 70%);
+  transition: transform .6s ease;
+}
+.btn:hover::after { transform: translateX(120%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; }
+  .js .timeline::after { transform: none; }
+  .type-caret { display: none; }
+}
+@media print {
+  .scroll-progress, .hero-photo::before { display: none; }
+  .js .reveal { opacity: 1; transform: none; }
+}
